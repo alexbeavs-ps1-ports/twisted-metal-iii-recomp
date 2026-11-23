@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "twisted-metal-iii-psx",
+  "name": "Twisted Metal III",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "twisted-metal-iii-recomp",
+  "rom_identity": {
+    "crc32": [
+      "cb97c0af"
+    ],
+    "md5": [
+      "91c21b61bba3fac72d18e7da89a04c15"
+    ],
+    "sha1": [
+      "4b6236bef86d236e3654e7d875643c2ed04c1845"
+    ],
+    "disc_serials": [
+      "SCUS-94249"
+    ],
+    "sizes": [
+      249751824
+    ],
+    "filenames": [
+      "Twisted Metal III (USA).cue",
+      "Twisted Metal III (USA) (Track 1).bin"
+    ],
+    "track_counts": [
+      37
+    ],
+    "disc_fps": [
+      "db147e43ebd2fad8de2594e00b39fa809d61c1998a3fd11d8b3f9ea441923c0b"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH1001.BIN",
+    "profile": "SCPH1001",
+    "crc32": [
+      "37157331"
+    ],
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "sha1": [
+      "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
+    ],
+    "sha256": [
+      "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH1001.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/twisted-metal-iii-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "twisted-metal-iii-*-windows-x64.zip",
+      "linux-x64": "twisted-metal-iii-*-linux-x64.zip",
+      "macos-arm64": "twisted-metal-iii-*-macos-arm64.zip",
+      "macos-x64": "twisted-metal-iii-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "twisted_metal_iii.exe",
+    "linux": "twisted_metal_iii",
+    "macos": "twisted_metal_iii"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/twisted-metal-iii-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}

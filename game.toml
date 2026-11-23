@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Twisted Metal III"
+id = "SCUS-94249"
+players = 4
+exe = "disc/SCUS_942.49"
+disc = "disc/Twisted Metal III (USA).cue"
+discs = ["disc/Twisted Metal III (USA).cue"]
+disc_serials = ["SCUS-94249"]
+load_address = "0x80010000"
+entry_pc = "0x800624D4"
+text_size = "0x0007A000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Twisted Metal III (USA) (Track 1).bin"
+cue_name = "Twisted Metal III (USA).cue"
+boot_exe = "SCUS_942.49"
+known_sizes = [249751824]
+known_md5 = [
+  "91c21b61bba3fac72d18e7da89a04c15",
+]
+known_sha1 = [
+  "4b6236bef86d236e3654e7d875643c2ed04c1845",
+]
+known_crc32 = [
+  "cb97c0af",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Twisted Metal III Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 37
+required_disc_fp = "db147e43ebd2fad8de2594e00b39fa809d61c1998a3fd11d8b3f9ea441923c0b"
